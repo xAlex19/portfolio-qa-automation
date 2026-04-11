@@ -297,7 +297,7 @@ Este es un portfolio personal. Para propuestas:
 ## 📞 Contacto
 
 - **Email:** alexbeltrann2015@gmail.com
-- **LinkedIn:** linkedin.com/in/alex-beltran-215239232/
+- **LinkedIn:** https://www.linkedin.com/in/alex-beltran-215239232/
 - **GitHub:** github.com/xAlex19
 - **Portfolio:** https://github.com/xAlex19/portfolio-qa-automation
 
