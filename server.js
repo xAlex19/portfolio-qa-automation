@@ -338,6 +338,33 @@ const getHTML = (page) => {
             Demo: test@example.com / password123
           </p>
         </div>
+
+        <script>
+          document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+              const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+              });
+              
+              const data = await response.json();
+              
+              if (data.success) {
+                window.location.href = '/products';
+              } else {
+                alert(data.error || 'Login failed');
+              }
+            } catch (error) {
+              console.error('Login error:', error);
+              alert('Login error: ' + error.message);
+            }
+          });
+        </script>
       </body>
       </html>
     `;
