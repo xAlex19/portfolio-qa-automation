@@ -294,21 +294,6 @@ Este es un portfolio personal. Para propuestas:
 
 ---
 
-## 📞 Contacto
-
-- **Email:** alexbeltrann2015@gmail.com
-- **LinkedIn:** https://www.linkedin.com/in/alex-beltran-215239232/
-- **GitHub:** github.com/xAlex19
-- **Portfolio:** https://github.com/xAlex19/portfolio-qa-automation
-
----
-
-## 📄 Licencia
-
-MIT License - Ver LICENSE.md
-
----
-
 ## 🎓 Aprendizajes Clave
 
 1. **Cypress** - Desde basics hasta patrones avanzados
@@ -327,16 +312,17 @@ MIT License - Ver LICENSE.md
 
 ---
 
-**Actualizado:** 9 de abril de 2026
+**Actualizado:** 11 de abril de 2026
 **Versión:** 1.0.0
 
 ---
 
 ## 📞 Contacto
 
-- **Email**: alexbeltrann2015@gmail.com
-- **LinkedIn**: [Alex Beltran](https://linkedin.com/in/alex-beltran-215239232/)
-- **GitHub**: [@xAlex19](https://github.com/xAlex19)
+- **Email:** alexbeltrann2015@gmail.com
+- **LinkedIn:** [Alex Beltran](https://www.linkedin.com/in/alex-beltran-215239232/)
+- **GitHub:** [@xAlex19](https://github.com/xAlex19)
+- **Portfolio:** https://github.com/xAlex19/portfolio-qa-automation
 
 ---
 
