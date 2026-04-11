@@ -16,7 +16,7 @@
     "report": "node scripts/generate-report.js"
   },
   "keywords": ["QA", "Testing", "Cypress", "Playwright", "API", "Automation"],
-  "author": "Tu Nombre",
+  "author": "Alex Beltran <alexbeltrann2015@gmail.com>",
   "license": "MIT",
   "devDependencies": {
     "cypress": "^13.6.0",

@@ -278,8 +278,10 @@ npm run report
 
 ## 📞 Contacto
 
-Mantendedor: [Tu nombre]
-Email: [Tu email]
+Mantendedor: Alex Beltran
+Email: alexbeltrann2015@gmail.com
+GitHub: [@xAlex19](https://github.com/xAlex19)
+LinkedIn: [linkedin.com/in/alex-beltran-215239232/](https://linkedin.com/in/alex-beltran-215239232/)
 
 ---
 

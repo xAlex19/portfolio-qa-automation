@@ -296,10 +296,10 @@ Este es un portfolio personal. Para propuestas:
 
 ## 📞 Contacto
 
-- **Email:** tu-email@ejemplo.com
-- **LinkedIn:** linkedin.com/in/tu-perfil
-- **GitHub:** github.com/tu-usuario
-- **Portfolio:** tu-portfolio.com
+- **Email:** alexbeltrann2015@gmail.com
+- **LinkedIn:** linkedin.com/in/alex-beltran-215239232/
+- **GitHub:** github.com/xAlex19
+- **Portfolio:** https://github.com/xAlex19/portfolio-qa-automation
 
 ---
 
@@ -321,8 +321,8 @@ MIT License - Ver LICENSE.md
 
 ## 🚦 Estado del Proyecto
 
-[![Tests](https://github.com/tu-usuario/portfolio-qa/actions/workflows/tests.yml/badge.svg)](../../actions)
-[![Coverage](https://codecov.io/gh/tu-usuario/portfolio-qa/branch/main/graph/badge.svg)](https://codecov.io/github/tu-usuario/portfolio-qa)
+[![Tests](https://github.com/xAlex19/portfolio-qa-automation/actions/workflows/tests.yml/badge.svg)](../../actions)
+[![Coverage](https://codecov.io/gh/xAlex19/portfolio-qa-automation/branch/main/graph/badge.svg)](https://codecov.io/github/xAlex19/portfolio-qa-automation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 ---
@@ -334,9 +334,9 @@ MIT License - Ver LICENSE.md
 
 ## 📞 Contacto
 
-- **Email**: tu@email.com
-- **LinkedIn**: [tu-perfil](https://linkedin.com)
-- **GitHub**: [@tuuser](https://github.com)
+- **Email**: alexbeltrann2015@gmail.com
+- **LinkedIn**: [Alex Beltran](https://linkedin.com/in/alex-beltran-215239232/)
+- **GitHub**: [@xAlex19](https://github.com/xAlex19)
 
 ---
 
