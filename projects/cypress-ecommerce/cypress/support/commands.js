@@ -8,12 +8,11 @@
 // LOGIN & AUTHENTICATION 🔐
 // ============================================
 Cypress.Commands.add('login', (email, password) => {
-  cy.visit('/');
-  cy.get('[data-testid="login-button"]').click();
+  cy.visit('/login');
   cy.get('[data-testid="email-input"]').type(email);
   cy.get('[data-testid="password-input"]').type(password);
-  cy.get('[data-testid="submit-button"]').click();
-  cy.url().should('include', '/dashboard');
+  cy.get('[data-testid="login-button"]').click();
+  cy.url().should('include', '/products');
 });
 
 Cypress.Commands.add('loginWithFixture', () => {
