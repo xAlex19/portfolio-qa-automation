@@ -9,9 +9,6 @@ module.exports = defineConfig({
     viewportHeight: 720,
     screenshotOnFailure: true,
     video: true,
-    reporter: "cypress-mochawesome-reporter",
-    setupNodeEvents(on, config) {
-      require("cypress-mochawesome-reporter/plugin")(on);
-    },
+    reporter: "spec",
   },
 });

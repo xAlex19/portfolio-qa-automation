@@ -224,7 +224,7 @@ const getHTML = (page) => {
       </head>
       <body>
         <div class="navbar">
-          <h1>🛒 Product Store</h1>
+          <h1>🛒 Shop Products</h1>
           <div class="nav-links">
             <a href="/">Home</a>
             <a href="/products">Products</a>
@@ -232,68 +232,107 @@ const getHTML = (page) => {
             <a href="/cart">Cart</a>
           </div>
         </div>
+        <div role="alert" data-testid="notification-alert" id="notificationAlert" style="display: none; padding: 15px; margin-bottom: 20px; background: #4caf50; color: white; border-radius: 5px; margin-top: 20px;"></div>
         <div class="container">
-          <h2>Our Products</h2>
+          <h1>Products</h1>
+          <p>Browse our selection of quality products</p>
           
           <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 30px;">
             <div class="form-group">
-              <label>Search Products</label>
-              <input type="text" data-testid="search-input" id="search" placeholder="Search...">
+              <label for="search">Search Products</label>
+              <input type="text" data-testid="search-input" id="search" aria-label="Search products by name" placeholder="Search...">
             </div>
             
             <div class="grid-2" style="margin-top: 15px;">
               <div class="form-group">
-                <label>Min Price</label>
-                <input type="number" data-testid="price-min" id="minPrice" placeholder="0">
+                <label for="minPrice">Min Price</label>
+                <input type="number" data-testid="price-min" id="minPrice" aria-label="Minimum price filter" placeholder="0">
               </div>
               <div class="form-group">
-                <label>Max Price</label>
-                <input type="number" data-testid="price-max" id="maxPrice" placeholder="5000">
+                <label for="maxPrice">Max Price</label>
+                <input type="number" data-testid="price-max" id="maxPrice" aria-label="Maximum price filter" placeholder="5000">
               </div>
             </div>
             
             <div class="form-group">
-              <label>Category</label>
-              <select data-testid="category-filter" id="category">
+              <label for="category">Category</label>
+              <select data-testid="category-filter" id="category" aria-label="Filter products by category">
                 <option value="">All Categories</option>
                 <option value="Electronics">Electronics</option>
                 <option value="Accessories">Accessories</option>
               </select>
             </div>
             
-            <button style="width: 100%;">Apply Filters</button>
+            <button aria-label="Apply selected filters">Apply Filters</button>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <button data-testid="cart-button" aria-label="Go to shopping cart" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">🛒 View Cart</button>
           </div>
 
           <div class="products-grid">
             <div data-testid="product-card" class="product-card">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23667eea' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='80' fill='white' text-anchor='middle' dominant-baseline='central'%3E💻%3C/text%3E%3C/svg%3E" alt="Laptop - Premium computer" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
               <div data-testid="product-name" class="product-name">Laptop</div>
               <div data-testid="product-category" class="product-category">Electronics</div>
               <div data-testid="product-price" class="product-price">$1299.99</div>
-              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+              <button class="btn-small" data-testid="add-to-cart-button" aria-label="Add Laptop to cart">Add to Cart</button>
             </div>
             
             <div data-testid="product-card" class="product-card">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23764ba2' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='80' fill='white' text-anchor='middle' dominant-baseline='central'%3E🖱️%3C/text%3E%3C/svg%3E" alt="Mouse - Wireless computer mouse" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
               <div data-testid="product-name" class="product-name">Mouse</div>
               <div data-testid="product-category" class="product-category">Accessories</div>
               <div data-testid="product-price" class="product-price">$29.99</div>
-              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+              <button class="btn-small" data-testid="add-to-cart-button" aria-label="Add Mouse to cart">Add to Cart</button>
             </div>
             
             <div data-testid="product-card" class="product-card">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%2327ae60' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='80' fill='white' text-anchor='middle' dominant-baseline='central'%3E⌨️%3C/text%3E%3C/svg%3E" alt="Keyboard - Mechanical keyboard" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
               <div data-testid="product-name" class="product-name">Keyboard</div>
               <div data-testid="product-category" class="product-category">Accessories</div>
               <div data-testid="product-price" class="product-price">$89.99</div>
-              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+              <button class="btn-small" data-testid="add-to-cart-button" aria-label="Add Keyboard to cart">Add to Cart</button>
             </div>
             
             <div data-testid="product-card" class="product-card">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23f39c12' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='80' fill='white' text-anchor='middle' dominant-baseline='central'%3E🖥️%3C/text%3E%3C/svg%3E" alt="Monitor - 4K Ultra HD display" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
               <div data-testid="product-name" class="product-name">Monitor</div>
               <div data-testid="product-category" class="product-category">Electronics</div>
               <div data-testid="product-price" class="product-price">$399.99</div>
-              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+              <button class="btn-small" data-testid="add-to-cart-button" aria-label="Add Monitor to cart">Add to Cart</button>
             </div>
           </div>
         </div>
+
+        <script>
+          // Handle "Add to Cart" button clicks
+          document.querySelectorAll('[data-testid="add-to-cart-button"]').forEach(button => {
+            button.addEventListener('click', (e) => {
+              e.preventDefault();
+              const productCard = button.closest('[data-testid="product-card"]');
+              const productName = productCard.querySelector('[data-testid="product-name"]').textContent;
+              
+              // Show alert notification
+              const alertDiv = document.getElementById('notificationAlert');
+              alertDiv.textContent = `Added to cart: ${productName}`;
+              alertDiv.style.display = 'block';
+              
+              // Hide after 3 seconds
+              setTimeout(() => {
+                alertDiv.style.display = 'none';
+              }, 3000);
+            });
+          });
+
+          // Handle cart button
+          const cartBtn = document.querySelector('[data-testid="cart-button"]');
+          if (cartBtn) {
+            cartBtn.addEventListener('click', () => {
+              window.location.href = '/cart';
+            });
+          }
+        </script>
       </body>
       </html>
     `;
