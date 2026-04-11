@@ -22,7 +22,7 @@ Cypress.on('uncaught:exception', (err, runnable) => {
 });
 
 // Logging mejorado para debugging
-Cypress.log = true;
+// Note: Cypress.log removed - not required in modern Cypress versions
 
 // Aumentar timeout para imágenes lentas en CI
 if (Cypress.env('CI')) {

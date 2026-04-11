@@ -4,7 +4,7 @@ const { defineConfig } = require("cypress");
 module.exports = defineConfig({
   projectId: "portfolio-qa",
   e2e: {
-    baseUrl: "https://demo.ecommerce.local",
+    baseUrl: "http://localhost:3000",  // Local test server
     viewportWidth: 1280,
     viewportHeight: 720,
     screenshotOnFailure: true,
