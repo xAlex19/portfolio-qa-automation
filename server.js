@@ -171,14 +171,14 @@ const getHTML = (page) => {
   `;
 
   if (page === 'home') {
-    return \`
+    return `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>E-Commerce Premium</title>
-        \${baseCSS}
+        ${baseCSS}
       </head>
       <body>
         <div class="navbar">
@@ -210,17 +210,17 @@ const getHTML = (page) => {
         </div>
       </body>
       </html>
-    \`;
+    `;
   }
 
   if (page === 'products') {
-    return \`
+    return `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="UTF-8">
         <title>Products</title>
-        \${baseCSS}
+        ${baseCSS}
       </head>
       <body>
         <div class="navbar">
@@ -268,45 +268,45 @@ const getHTML = (page) => {
             <div data-testid="product-card" class="product-card">
               <div data-testid="product-name" class="product-name">Laptop</div>
               <div data-testid="product-category" class="product-category">Electronics</div>
-              <div data-testid="product-price" class="product-price">\$1299.99</div>
+              <div data-testid="product-price" class="product-price">$1299.99</div>
               <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
             </div>
             
             <div data-testid="product-card" class="product-card">
               <div data-testid="product-name" class="product-name">Mouse</div>
               <div data-testid="product-category" class="product-category">Accessories</div>
-              <div data-testid="product-price" class="product-price">\$29.99</div>
+              <div data-testid="product-price" class="product-price">$29.99</div>
               <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
             </div>
             
             <div data-testid="product-card" class="product-card">
               <div data-testid="product-name" class="product-name">Keyboard</div>
               <div data-testid="product-category" class="product-category">Accessories</div>
-              <div data-testid="product-price" class="product-price">\$89.99</div>
+              <div data-testid="product-price" class="product-price">$89.99</div>
               <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
             </div>
             
             <div data-testid="product-card" class="product-card">
               <div data-testid="product-name" class="product-name">Monitor</div>
               <div data-testid="product-category" class="product-category">Electronics</div>
-              <div data-testid="product-price" class="product-price">\$399.99</div>
+              <div data-testid="product-price" class="product-price">$399.99</div>
               <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
             </div>
           </div>
         </div>
       </body>
       </html>
-    \`;
+    `;
   }
 
   if (page === 'login') {
-    return \`
+    return `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="UTF-8">
         <title>Login</title>
-        \${baseCSS}
+        ${baseCSS}
       </head>
       <body>
         <div class="navbar">
@@ -340,17 +340,17 @@ const getHTML = (page) => {
         </div>
       </body>
       </html>
-    \`;
+    `;
   }
 
   if (page === 'cart') {
-    return \`
+    return `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="UTF-8">
         <title>Shopping Cart</title>
-        \${baseCSS}
+        ${baseCSS}
       </head>
       <body>
         <div class="navbar">
@@ -368,7 +368,7 @@ const getHTML = (page) => {
               <div>
                 <input type="number" data-testid="quantity-input" value="1" min="1" max="999" style="width: 60px;">
               </div>
-              <div style="font-weight: 600;">\$1299.99</div>
+              <div style="font-weight: 600;">$1299.99</div>
               <button class="btn-small" data-testid="remove-item">Remove</button>
             </div>
           </div>
@@ -376,11 +376,11 @@ const getHTML = (page) => {
           <div style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 5px;">
             <div style="margin-bottom: 10px;">
               <span>Subtotal:</span>
-              <span data-testid="subtotal" style="float: right; font-weight: 600;">\$1299.99</span>
+              <span data-testid="subtotal" style="float: right; font-weight: 600;">$1299.99</span>
             </div>
             <div style="margin-bottom: 10px;">
               <span>Tax:</span>
-              <span data-testid="tax" style="float: right; font-weight: 600;">\$129.99</span>
+              <span data-testid="tax" style="float: right; font-weight: 600;">$129.99</span>
             </div>
             <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e0e0e0;">
               <span>Discount:</span>
@@ -388,7 +388,7 @@ const getHTML = (page) => {
             </div>
             <div style="font-size: 18px; font-weight: bold;">
               <span>Total:</span>
-              <span data-testid="total" style="float: right; color: #667eea;">\$1429.98</span>
+              <span data-testid="total" style="float: right; color: #667eea;">$1429.98</span>
             </div>
           </div>
           
@@ -401,7 +401,7 @@ const getHTML = (page) => {
         </div>
       </body>
       </html>
-    \`;
+    `;
   }
 
   return '<h1>Page not found</h1>';
@@ -422,6 +422,7 @@ app.get('/login', (req, res) => {
 
 app.get('/cart', (req, res) => {
   res.send(getHTML('cart'));
+});
 
 // ========== AUTH ==========
 app.post('/api/login', (req, res) => {
