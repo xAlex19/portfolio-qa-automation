@@ -14,7 +14,7 @@ app.use(express.static('public'));
 
 // Datos mockeados
 const users = [
-  { id: 1, email: 'test@example.com', password: 'password123', verified: true }
+  { id: 1, email: 'user@example.com', password: 'password123', verified: true }
 ];
 
 const products = [
@@ -335,7 +335,7 @@ const getHTML = (page) => {
           </form>
           
           <p style="text-align: center; color: #666;">
-            Demo: test@example.com / password123
+            Demo: user@example.com / password123
           </p>
         </div>
 
