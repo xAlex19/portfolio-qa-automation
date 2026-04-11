@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build: .
+    environment:
+      CI: "true"
+      CYPRESS_baseUrl: "https://demo.ecommerce.local"
+      API_BASE_URL: "https://api.demo.local"
+    volumes:
+      - ./projects:/app/projects
+      - ./reports:/app/reports
+    ports:
+      - "6006:6006"  # Para UI reports
+    networks:
+      - qa-network
+
+  cypress:
+    build: .
+    command: npm run test:cypress
+    environment:
+      CI: "true"
+    volumes:
+      - ./projects/cypress-ecommerce:/app/projects/cypress-ecommerce
+    depends_on:
+      - test-runner
+    networks:
+      - qa-network
+
+  playwright:
+    build: .
+    command: npm run test:playwright
+    environment:
+      CI: "true"
+    volumes:
+      - ./projects/playwright-api:/app/projects/playwright-api
+    depends_on:
+      - test-runner
+    networks:
+      - qa-network
+
+  report-server:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./reports:/usr/share/nginx/html:ro
+    networks:
+      - qa-network
+
+networks:
+  qa-network:
+    driver: bridge

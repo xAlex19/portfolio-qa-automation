@@ -1,0 +1,48 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop Pro",
+      "price": 1299.99,
+      "category": "Electronics",
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "price": 29.99,
+      "category": "Accessories",
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "name": "USB-C Cable",
+      "price": 14.99,
+      "category": "Cables",
+      "inStock": true
+    },
+    {
+      "id": 4,
+      "name": "Monitor 4K",
+      "price": 499.99,
+      "category": "Electronics",
+      "inStock": false
+    }
+  ],
+  "discountCodes": {
+    "SAVE10": {
+      "discount": 10,
+      "type": "percentage",
+      "minPurchase": 0
+    },
+    "SAVE20": {
+      "discount": 20,
+      "type": "percentage",
+      "minPurchase": 100
+    },
+    "INVALID2024": {
+      "valid": false,
+      "reason": "Expired"
+    }
+  }
+}

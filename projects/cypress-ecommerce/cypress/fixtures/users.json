@@ -1,0 +1,22 @@
+{
+  "validUser": {
+    "email": "user@example.com",
+    "password": "password123",
+    "firstName": "John",
+    "lastName": "Doe"
+  },
+  "premiumUser": {
+    "email": "premium@example.com",
+    "password": "premium123",
+    "firstName": "Jane",
+    "lastName": "Smith"
+  },
+  "invalidUser": {
+    "email": "wrong@example.com",
+    "password": "wrongpass"
+  },
+  "sqlInjectionUser": {
+    "email": "'; DROP TABLE users; --",
+    "password": "test123"
+  }
+}

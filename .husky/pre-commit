@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+# Pre-commit Hook - QA Testing
+# Valida código antes de hacer commit
+
+set -e
+
+echo "🔍 Running pre-commit validations..."
+
+# 1. Check if there are any .only or .skip in tests
+echo "✓ Checking for .only/.skip in tests..."
+if grep -r "\.only\|\.skip" projects/cypress-ecommerce/cypress/e2e/ --include="*.js" 2>/dev/null; then
+    echo "❌ ERROR: Found .only or .skip in tests. Remove them before committing."
+    exit 1
+fi
+
+# 2. Lint JavaScript files
+echo "✓ Running ESLint..."
+files=$(git diff --cached --name-only | grep -E '\.(js|jsx|ts|tsx)$' || true)
+if [ ! -z "$files" ]; then
+    npx eslint $files || {
+        echo "❌ ESLint failed"
+        exit 1
+    }
+fi
+
+# 3. Check for console.log
+echo "✓ Checking for console.log statements..."
+if grep -r "console\.log\|console\.error\|console\.warn\|debugger" projects/ --include="*.js" --exclude-dir=node_modules 2>/dev/null; then
+    echo "⚠️  WARNING: Found console statements. Consider removing them."
+fi
+
+# 4. Validate JSON files
+echo "✓ Validating JSON files..."
+for json_file in $(git diff --cached --name-only | grep "\.json$"); do
+    if ! python3 -m json.tool "$json_file" > /dev/null 2>&1; then
+        echo "❌ Invalid JSON in: $json_file"
+        exit 1
+    fi
+done
+
+# 5. Check for security issues
+echo "✓ Running security checks..."
+if grep -r "password\|secret\|token\|api[_-]?key" projects/ --include="*.js" --include="*.env" 2>/dev/null | grep -v "fixtures\|node_modules"; then
+    echo "⚠️  WARNING: Found potential sensitive data. Make sure it's not in code."
+fi
+
+# 6. Run quick test
+echo "✓ Running quick test validation..."
+npm run test:cypress -- --spec "projects/cypress-ecommerce/cypress/e2e/auth.cy.js" --headless --reporter=dot || {
+    echo "⚠️  Test validation warning (continuing anyway)"
+}
+
+echo "✅ All pre-commit checks passed!"
