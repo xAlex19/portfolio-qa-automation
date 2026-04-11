@@ -27,39 +27,401 @@ const products = [
 
 let orders = [];
 
+// ========== HTML & CSS ==========
+const getHTML = (page) => {
+  const baseCSS = `
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { 
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .navbar {
+        background: white;
+        padding: 15px 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .navbar h1 { color: #667eea; font-size: 24px; }
+      .nav-links { display: flex; gap: 20px; }
+      .nav-links a {
+        text-decoration: none;
+        color: #667eea;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 5px;
+        transition: all 0.3s;
+      }
+      .nav-links a:hover { background: #f0f0f0; }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="number"],
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+      }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      }
+      .error { color: #e74c3c; font-size: 13px; margin-top: 5px; }
+      .success { color: #27ae60; padding: 15px; background: #d5f4e6; border-radius: 5px; margin-bottom: 20px; }
+      h2 { color: #333; margin-bottom: 30px; font-size: 28px; }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .product-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s;
+      }
+      .product-card:hover {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+      }
+      .product-name { font-weight: 600; font-size: 16px; margin: 10px 0; }
+      .product-price { 
+        font-size: 20px; 
+        color: #667eea; 
+        font-weight: bold;
+        margin: 10px 0;
+      }
+      .product-category { font-size: 12px; color: #999; }
+      .btn-small {
+        padding: 8px 16px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .cart-item {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .cart-total {
+        background: #f0f0f0;
+        padding: 20px;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 30px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      @media (max-width: 768px) {
+        .grid-2 { grid-template-columns: 1fr; }
+        .products-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  `;
+
+  if (page === 'home') {
+    return \`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>E-Commerce Premium</title>
+        \${baseCSS}
+      </head>
+      <body>
+        <div class="navbar">
+          <h1>🛒 E-Commerce Premium</h1>
+          <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/login">Login</a>
+            <a href="/cart">Cart</a>
+          </div>
+        </div>
+        <div class="container">
+          <h2>Welcome to our Store</h2>
+          <p style="color: #666; font-size: 16px; line-height: 1.6;">
+            Discover amazing products with professional QA testing. 
+            This is a demo e-commerce application for QA Automation Portfolio.
+          </p>
+          <div style="margin-top: 30px;">
+            <a href="/products" style="
+              display: inline-block;
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+              color: white;
+              padding: 15px 40px;
+              text-decoration: none;
+              border-radius: 5px;
+              font-weight: 600;
+            ">Shop Now</a>
+          </div>
+        </div>
+      </body>
+      </html>
+    \`;
+  }
+
+  if (page === 'products') {
+    return \`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Products</title>
+        \${baseCSS}
+      </head>
+      <body>
+        <div class="navbar">
+          <h1>🛒 Product Store</h1>
+          <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/login">Login</a>
+            <a href="/cart">Cart</a>
+          </div>
+        </div>
+        <div class="container">
+          <h2>Our Products</h2>
+          
+          <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 30px;">
+            <div class="form-group">
+              <label>Search Products</label>
+              <input type="text" data-testid="search-input" id="search" placeholder="Search...">
+            </div>
+            
+            <div class="grid-2" style="margin-top: 15px;">
+              <div class="form-group">
+                <label>Min Price</label>
+                <input type="number" data-testid="price-min" id="minPrice" placeholder="0">
+              </div>
+              <div class="form-group">
+                <label>Max Price</label>
+                <input type="number" data-testid="price-max" id="maxPrice" placeholder="5000">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Category</label>
+              <select data-testid="category-filter" id="category">
+                <option value="">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            
+            <button style="width: 100%;">Apply Filters</button>
+          </div>
+
+          <div class="products-grid">
+            <div data-testid="product-card" class="product-card">
+              <div data-testid="product-name" class="product-name">Laptop</div>
+              <div data-testid="product-category" class="product-category">Electronics</div>
+              <div data-testid="product-price" class="product-price">\$1299.99</div>
+              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+            </div>
+            
+            <div data-testid="product-card" class="product-card">
+              <div data-testid="product-name" class="product-name">Mouse</div>
+              <div data-testid="product-category" class="product-category">Accessories</div>
+              <div data-testid="product-price" class="product-price">\$29.99</div>
+              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+            </div>
+            
+            <div data-testid="product-card" class="product-card">
+              <div data-testid="product-name" class="product-name">Keyboard</div>
+              <div data-testid="product-category" class="product-category">Accessories</div>
+              <div data-testid="product-price" class="product-price">\$89.99</div>
+              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+            </div>
+            
+            <div data-testid="product-card" class="product-card">
+              <div data-testid="product-name" class="product-name">Monitor</div>
+              <div data-testid="product-category" class="product-category">Electronics</div>
+              <div data-testid="product-price" class="product-price">\$399.99</div>
+              <button class="btn-small" data-testid="add-to-cart-button">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </body>
+      </html>
+    \`;
+  }
+
+  if (page === 'login') {
+    return \`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Login</title>
+        \${baseCSS}
+      </head>
+      <body>
+        <div class="navbar">
+          <h1>🛒 Login</h1>
+        </div>
+        <div class="container" style="max-width: 400px;">
+          <h2>Sign In</h2>
+          
+          <form id="loginForm">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" data-testid="email-input" id="email" placeholder="test@example.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" data-testid="password-input" id="password" placeholder="••••••••" required>
+            </div>
+            
+            <div class="form-group">
+              <input type="checkbox" data-testid="remember-me" id="rememberMe">
+              <label for="rememberMe" style="display: inline; margin-left: 8px;">Remember me</label>
+            </div>
+            
+            <button type="submit" style="width: 100%; margin-bottom: 15px;" data-testid="login-button">Sign In</button>
+          </form>
+          
+          <p style="text-align: center; color: #666;">
+            Demo: test@example.com / password123
+          </p>
+        </div>
+      </body>
+      </html>
+    \`;
+  }
+
+  if (page === 'cart') {
+    return \`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Shopping Cart</title>
+        \${baseCSS}
+      </head>
+      <body>
+        <div class="navbar">
+          <h1>🛒 Shopping Cart</h1>
+        </div>
+        <div class="container">
+          <h2>Your Cart</h2>
+          
+          <div id="cartItems">
+            <div data-testid="cart-item" class="cart-item">
+              <div>
+                <div style="font-weight: 600;">Laptop</div>
+                <div style="font-size: 12px; color: #999;">Electronics</div>
+              </div>
+              <div>
+                <input type="number" data-testid="quantity-input" value="1" min="1" max="999" style="width: 60px;">
+              </div>
+              <div style="font-weight: 600;">\$1299.99</div>
+              <button class="btn-small" data-testid="remove-item">Remove</button>
+            </div>
+          </div>
+          
+          <div style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 5px;">
+            <div style="margin-bottom: 10px;">
+              <span>Subtotal:</span>
+              <span data-testid="subtotal" style="float: right; font-weight: 600;">\$1299.99</span>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <span>Tax:</span>
+              <span data-testid="tax" style="float: right; font-weight: 600;">\$129.99</span>
+            </div>
+            <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e0e0e0;">
+              <span>Discount:</span>
+              <span data-testid="discount-applied" style="float: right; font-weight: 600;">0%</span>
+            </div>
+            <div style="font-size: 18px; font-weight: bold;">
+              <span>Total:</span>
+              <span data-testid="total" style="float: right; color: #667eea;">\$1429.98</span>
+            </div>
+          </div>
+          
+          <div style="margin-top: 20px;">
+            <input type="text" data-testid="discount-input" placeholder="Enter discount code" style="margin-bottom: 10px;">
+            <button style="width: 100%; margin-bottom: 15px;" data-testid="apply-discount">Apply Discount</button>
+          </div>
+          
+          <button style="width: 100%; background: #27ae60;" data-testid="checkout-button">Proceed to Checkout</button>
+        </div>
+      </body>
+      </html>
+    \`;
+  }
+
+  return '<h1>Page not found</h1>';
+};
+
 // ========== HTML HOME ==========
 app.get('/', (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>E-Commerce App</title>
-      <style>
-        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
-        .header { background: white; padding: 20px; border-radius: 5px; }
-        .nav { margin: 20px 0; }
-        .nav a { margin-right: 20px; text-decoration: none; color: #0066cc; }
-        .container { max-width: 1200px; margin: 0 auto; }
-      </style>
-    </head>
-    <body>
-      <div class="header">
-        <h1>🛒 E-Commerce Test App</h1>
-        <p>Test server para QA Automation Portfolio</p>
-      </div>
-      <div class="nav">
-        <a href="/products">Products</a>
-        <a href="/login">Login</a>
-        <a href="/cart">Cart</a>
-        <a href="/api/health">Health</a>
-      </div>
-      <div class="container">
-        <p>✅ Server is running and ready for tests</p>
-      </div>
-    </body>
-    </html>
-  `);
+  res.send(getHTML('home'));
 });
+
+app.get('/products', (req, res) => {
+  res.send(getHTML('products'));
+});
+
+app.get('/login', (req, res) => {
+  res.send(getHTML('login'));
+});
+
+app.get('/cart', (req, res) => {
+  res.send(getHTML('cart'));
 
 // ========== AUTH ==========
 app.post('/api/login', (req, res) => {
