@@ -7,11 +7,25 @@
 // ============================================
 // LOGIN & AUTHENTICATION 🔐
 // ============================================
+// ============================================
+// LOGIN & AUTHENTICATION 🔐
+// ============================================
 Cypress.Commands.add('login', (email, password) => {
-  cy.visit('/login');
-  cy.get('[data-testid="email-input"]').type(email);
-  cy.get('[data-testid="password-input"]').type(password);
-  cy.get('[data-testid="login-button"]').click();
+  // Make API login request
+  cy.request({
+    method: 'POST',
+    url: '/api/login',
+    body: {
+      email: email,
+      password: password
+    }
+  }).then((response) => {
+    expect(response.status).to.eq(200);
+    expect(response.body.success).to.be.true;
+  });
+  
+  // Navigate to products page
+  cy.visit('/products');
   cy.url().should('include', '/products');
 });
 

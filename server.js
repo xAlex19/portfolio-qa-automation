@@ -340,30 +340,41 @@ const getHTML = (page) => {
         </div>
 
         <script>
-          document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            
-            try {
-              const response = await fetch('/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-              });
+          const form = document.getElementById('loginForm');
+          if (form) {
+            form.addEventListener('submit', async (e) => {
+              e.preventDefault();
               
-              const data = await response.json();
+              const email = document.getElementById('email').value;
+              const password = document.getElementById('password').value;
               
-              if (data.success) {
-                window.location.href = '/products';
-              } else {
-                alert(data.error || 'Login failed');
+              console.log('Sending login request:', { email, password });
+              
+              try {
+                const response = await fetch('/api/login', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ email, password })
+                });
+                
+                console.log('Response status:', response.status);
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                if (response.ok && data.success) {
+                  console.log('Login successful, redirecting to /products');
+                  window.location.href = '/products';
+                } else {
+                  const error = data.error || 'Login failed';
+                  console.error('Login error:', error);
+                  alert(error);
+                }
+              } catch (error) {
+                console.error('Fetch error:', error);
+                alert('Error: ' + error.message);
               }
-            } catch (error) {
-              console.error('Login error:', error);
-              alert('Login error: ' + error.message);
-            }
-          });
+            });
+          }
         </script>
       </body>
       </html>
