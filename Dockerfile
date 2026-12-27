@@ -1,28 +1,31 @@
-FROM node:18-alpine
+FROM node:22-bookworm
+
+# Dependencias de Cypress (Electron). Playwright instala las de sus navegadores.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgtk2.0-0 libgtk-3-0 libgbm1 libnotify4 libnss3 libxss1 \
+    libasound2 libxtst6 xauth xvfb \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+RUN chown node:node /app
+COPY --chown=node:node package*.json ./
 
-# Instalar dependencias del sistema
-RUN apk add --no-cache \
-    chromium \
-    firefox-esr \
-    ca-certificates
+# Mantener la caché de Cypress en el HOME del usuario que ejecuta los tests.
+USER node
+RUN HUSKY=0 npm ci
 
-# Copiar package.json
-COPY package*.json ./
+USER root
+RUN ./node_modules/.bin/playwright install-deps chromium firefox \
+    && rm -rf /var/lib/apt/lists/*
 
-# Instalar dependencias npm
-RUN npm ci
+USER node
+RUN ./node_modules/.bin/playwright install chromium firefox \
+    && ./node_modules/.bin/cypress verify
 
-# Copiar proyecto
-COPY . .
+COPY --chown=node:node . .
 
-# Instalar browsers de Playwright
-RUN npx playwright install chromium firefox
+# El runner ejecuta tareas finitas sin servidor HTTP. Comprobar los binarios y permisos.
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD test -w /app && test -x node_modules/.bin/cypress && test -x node_modules/.bin/playwright || exit 1
 
-# Verificar instalación
-RUN npm run test:cypress -- --version
-RUN npx playwright --version
-
-# Por defecto, ejecutar todos los tests
 CMD ["npm", "run", "test:all"]
